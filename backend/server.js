@@ -9,10 +9,24 @@ connectDB();
 const app = express();
 
 // Middleware
-app.use(cors({
-  origin: process.env.FRONTEND_URL,
-  credentials: true,
-}));
+const allowedOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+const isAllowed = (origin) =>
+  !origin ||
+  allowedOrigins.includes(origin) ||
+  /^https:\/\/skillbridge[a-z0-9-]*\.vercel\.app$/.test(origin);
+
+app.use(
+  cors({
+    origin: (origin, callback) =>
+      isAllowed(origin) ? callback(null, true) : callback(new Error('Not allowed by CORS')),
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
