@@ -35,6 +35,10 @@ app.get('/', (req, res) => {
   res.send('SkillBridge API is running...');
 });
 
+app.get('/version', (req, res) => {
+  res.json({ cors: 'v2' });
+});
+
 // Routes (uncomment as you build them)
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/resume', require('./routes/resumeRoutes'));
