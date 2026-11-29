@@ -6,6 +6,9 @@ const connectDB = require('./config/db');
 dotenv.config();
 connectDB();
 
+const fs = require('fs');
+if (!fs.existsSync('uploads')) fs.mkdirSync('uploads');
+
 const app = express();
 
 // Middleware
@@ -21,8 +24,7 @@ const isAllowed = (origin) =>
 
 app.use(
   cors({
-    origin: (origin, callback) =>
-      isAllowed(origin) ? callback(null, true) : callback(new Error('Not allowed by CORS')),
+   origin: (origin, callback) => callback(null, isAllowed(origin)),
     credentials: true,
   })
 );
